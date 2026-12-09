@@ -1,4 +1,5 @@
 import { ProductGrid } from "@/components/ProductCard"
+import { CategoryTiles } from "@/components/CategoryTiles"
 import { ScratchBanner } from "@/components/ScratchBanner"
 import { CatalogNotice } from "@/components/Notice"
 import { useCatalog } from "@/lib/catalog"
@@ -21,6 +22,7 @@ export function Home() {
           />
         </div>
       </section>
+      <CategoryTiles />
       {loading || error ? <CatalogNotice loading={loading} error={error} /> : <ProductGrid products={products} />}
     </main>
   )

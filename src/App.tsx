@@ -13,6 +13,7 @@ import { Login } from "@/pages/Login"
 import { Product } from "@/pages/Product"
 import { Shop } from "@/pages/Shop"
 import { SignUp } from "@/pages/SignUp"
+import { Topic } from "@/pages/Topic"
 import { Wishlist } from "@/pages/Wishlist"
 
 function ScrollToTop() {
@@ -48,6 +49,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/shop/:category" element={<Shop />} />
+                <Route path="/topic/:topic" element={<Topic />} />
                 <Route path="/product/:slug" element={<Product />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<SignUp />} />
