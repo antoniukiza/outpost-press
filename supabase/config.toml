@@ -1,0 +1,11 @@
+# Only the settings this project changes; everything else uses Supabase defaults.
+project_id = "amunqlqhthrlzfzxmqnb"
+
+# Search is open to visitors who aren't logged in. The publishable key isn't a JWT,
+# so the function checks its own input instead of Supabase's JWT gate.
+[functions.recommend]
+verify_jwt = false
+
+# Claude version of the search (not deployed by default — needs ANTHROPIC_API_KEY).
+[functions.recommend-claude]
+verify_jwt = false
