@@ -43,7 +43,7 @@ export function inCategory(products: Product[], category: Category) {
 }
 
 /** Homepage topic tiles (Figma "categories" row). A product belongs to a topic when it has that word as a tag. */
-export const TOPICS = ["fashion", "culinary", "design", "interiors", "lifestyle"] as const
+export const TOPICS = ["fashion", "culinary", "design", "interiors", "lifestyle", "travel"] as const
 export type Topic = (typeof TOPICS)[number]
 
 export function isTopic(value: string | undefined): value is Topic {

@@ -7,7 +7,7 @@ import { TOPICS } from "@/data/products"
  */
 export function CategoryTiles() {
   return (
-    <nav aria-label="shop by topic" className="grid grid-cols-2 pr-px md:grid-cols-3 lg:grid-cols-5">
+    <nav aria-label="shop by topic" className="grid grid-cols-2 pr-px md:grid-cols-3 lg:grid-cols-6">
       {TOPICS.map((topic) => (
         <Link
           key={topic}
