@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
+import { Analytics } from "@vercel/analytics/react"
 import { Header } from "@/components/Header"
 import { Toaster } from "@/components/ui/sonner"
 import { AuthProvider } from "@/lib/auth"
@@ -58,6 +59,7 @@ export default function App() {
                 <Route path="*" element={<Home />} />
               </Routes>
               <Toaster position="bottom-right" />
+              <Analytics />
             </CartProvider>
           </WishlistProvider>
         </CatalogProvider>
