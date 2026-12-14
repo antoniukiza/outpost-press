@@ -64,43 +64,46 @@ export function SearchDropdown({ open, onClose }: { open: boolean; onClose: () =
         aria-label="search"
         className="absolute inset-x-[-1px] top-full z-50 max-h-[calc(100dvh-120px)] overflow-y-auto border border-black bg-white"
       >
-        <div className="flex flex-col gap-4 border-b border-black px-4 py-6 sm:px-8">
-          <form onSubmit={onSubmit} className="flex flex-col gap-4 sm:flex-row">
-            <label htmlFor="search-q" className="sr-only">
-              describe what you’re looking for
-            </label>
-            <Input
-              ref={inputRef}
-              id="search-q"
-              name="q"
-              key={q}
-              defaultValue={q}
-              maxLength={300}
-              placeholder="describe what you’re looking for…"
-              className="text-base"
-            />
-            <Button type="submit" disabled={loading} className="h-[54px] shrink-0 px-8">
-              {loading ? "looking…" : "search"}
-            </Button>
-            <Button type="button" variant="outline" onClick={onClose} className="h-[54px] shrink-0 px-8">
-              close
-            </Button>
-          </form>
-          {!q && (
-            <ul className="flex flex-wrap gap-2 text-sm">
-              {EXAMPLES.map((example) => (
-                <li key={example}>
-                  <button
-                    type="button"
-                    onClick={() => search(example)}
-                    className="border border-black px-3 py-1.5 hover:bg-black hover:text-white"
-                  >
-                    {example}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+        {/* the panel spans the page; the search field and examples sit in a centred column, at most 816px wide */}
+        <div className="border-b border-black px-4 py-6 sm:px-8">
+          <div className="mx-auto flex w-full max-w-[816px] flex-col gap-4">
+            <form onSubmit={onSubmit} className="flex flex-col gap-4 sm:flex-row">
+              <label htmlFor="search-q" className="sr-only">
+                describe what you’re looking for
+              </label>
+              <Input
+                ref={inputRef}
+                id="search-q"
+                name="q"
+                key={q}
+                defaultValue={q}
+                maxLength={300}
+                placeholder="describe what you’re looking for…"
+                className="text-base"
+              />
+              <Button type="submit" disabled={loading} className="h-[54px] shrink-0 px-8">
+                {loading ? "looking…" : "search"}
+              </Button>
+              <Button type="button" variant="outline" onClick={onClose} className="h-[54px] shrink-0 px-8">
+                close
+              </Button>
+            </form>
+            {!q && (
+              <ul className="flex flex-wrap gap-2 text-sm">
+                {EXAMPLES.map((example) => (
+                  <li key={example}>
+                    <button
+                      type="button"
+                      onClick={() => search(example)}
+                      className="border border-black px-3 py-1.5 hover:bg-black hover:text-white"
+                    >
+                      {example}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
         <div aria-live="polite">
