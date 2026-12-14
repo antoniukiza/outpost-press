@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Price, ProductCard, ProductName } from "@/components/ProductCard"
 import { WishlistButton } from "@/components/WishlistButton"
 import { CatalogNotice } from "@/components/Notice"
-import type { Product as ProductType } from "@/data/products"
+import { CATEGORY_LABELS, type Product as ProductType } from "@/data/products"
 import { useCatalog } from "@/lib/catalog"
 import seeAllBooks from "@/assets/type/see-all-books.svg"
 import { useCart } from "@/lib/cart"
@@ -37,7 +37,7 @@ function ProductView({ product }: { product: ProductType }) {
     <main>
       <nav aria-label="breadcrumb" className="border-b border-black px-4 py-3 text-sm sm:px-8">
         <Link to={`/shop/${product.category}`} className="underline">
-          {product.category}
+          {CATEGORY_LABELS[product.category]}
         </Link>
         &ensp;/&ensp;
         <Link to={`/shop/${product.category}`} className="underline">
@@ -89,7 +89,7 @@ function ProductView({ product }: { product: ProductType }) {
         <div className="flex flex-col gap-8 border-t border-black px-4 pb-12 pt-10 leading-[normal] sm:px-8 lg:overflow-y-auto lg:overscroll-contain lg:border-l lg:border-t-0">
           <div className="flex flex-col gap-3">
             <p className="text-sm uppercase">
-              {product.category}
+              {CATEGORY_LABELS[product.category]}
               {product.isNew && <>&ensp;·&ensp;new</>}
               {product.salePrice !== undefined && <>&ensp;·&ensp;sale</>}
             </p>

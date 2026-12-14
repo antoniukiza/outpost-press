@@ -3,11 +3,11 @@ import { TOPICS } from "@/data/products"
 
 /**
  * Figma "category tile" component (29:18), used in the "categories" row on main page (29:21).
- * Uppercase name centred in an 88px-tall cell; same column widths and borders as the product grid.
+ * Uppercase name centred in an 88px-tall cell; six equal columns on desktop, as in Figma.
  */
 export function CategoryTiles() {
   return (
-    <nav aria-label="shop by topic" className="grid grid-cols-2 pr-px md:grid-cols-3 lg:grid-cols-5">
+    <nav aria-label="shop by topic" className="grid grid-cols-2 pr-px md:grid-cols-3 lg:grid-cols-6">
       {TOPICS.map((topic) => (
         <Link
           key={topic}

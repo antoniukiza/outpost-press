@@ -1,6 +1,16 @@
 export const CATEGORIES = ["new", "books", "albums", "zines", "accessories", "sale"] as const
 export type Category = (typeof CATEGORIES)[number]
 
+/** How a category is named in menus and headings (the url keeps the short name, e.g. /shop/accessories). */
+export const CATEGORY_LABELS: Record<Category, string> = {
+  new: "new",
+  books: "books",
+  albums: "albums",
+  zines: "zines",
+  accessories: "other stuff",
+  sale: "sale",
+}
+
 export type Product = {
   slug: string
   /** Shown in italics before the title, e.g. "living proof" */
@@ -18,6 +28,8 @@ export type Product = {
   description: string
   details: { label: string; value: string }[]
   tags: string[]
+  /** when the product was added — used to sort by "newest" */
+  createdAt: string
 }
 
 /** Row shape of the Supabase `products` table (see supabase/schema.sql). */
@@ -34,6 +46,7 @@ export type ProductRow = {
   description: string
   details: { label: string; value: string }[]
   tags: string[]
+  created_at: string
 }
 
 export function inCategory(products: Product[], category: Category) {
@@ -43,7 +56,7 @@ export function inCategory(products: Product[], category: Category) {
 }
 
 /** Homepage topic tiles (Figma "categories" row). A product belongs to a topic when it has that word as a tag. */
-export const TOPICS = ["fashion", "culinary", "design", "interiors", "lifestyle"] as const
+export const TOPICS = ["fashion", "culinary", "design", "interiors", "lifestyle", "other"] as const
 export type Topic = (typeof TOPICS)[number]
 
 export function isTopic(value: string | undefined): value is Topic {
@@ -51,9 +64,17 @@ export function isTopic(value: string | undefined): value is Topic {
 }
 
 export function inTopic(products: Product[], topic: Topic) {
-  return products.filter((p) => p.tags.some((t) => t.toLowerCase() === topic))
+  const has = (p: Product, t: string) => p.tags.some((tag) => tag.toLowerCase() === t)
+  // "other" collects everything that doesn't fit any of the named topics
+  if (topic === "other") return products.filter((p) => !TOPICS.some((t) => t !== "other" && has(p, t)))
+  return products.filter((p) => has(p, topic))
 }
 
 export function isCategory(value: string | undefined): value is Category {
   return CATEGORIES.includes(value as Category)
+}
+
+/** Newest additions first; products added at the same moment keep their catalogue order. */
+export function newestFirst(products: Product[]) {
+  return [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }

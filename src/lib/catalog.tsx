@@ -27,6 +27,7 @@ function fromRow(row: ProductRow): Product {
     description: row.description,
     details: row.details,
     tags: row.tags,
+    createdAt: row.created_at,
   }
 }
 

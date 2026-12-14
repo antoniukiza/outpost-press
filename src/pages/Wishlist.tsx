@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { ProductGrid } from "@/components/ProductCard"
-import { StretchedType } from "@/components/StretchedType"
+import { AccountTabs } from "@/components/AccountTabs"
 import { Button } from "@/components/ui/button"
 import { Notice } from "@/components/Notice"
 import { useCatalog } from "@/lib/catalog"
@@ -16,8 +16,9 @@ export function Wishlist() {
 
   return (
     <main>
-      <div className="h-[180px] border-b border-black bg-black px-1 py-3 text-white sm:h-[240px]">
-        <StretchedType text="WISHLIST" />
+      <h1 className="sr-only">wishlist</h1>
+      <div className="px-4 pt-16">
+        <AccountTabs />
       </div>
 
       {authLoading ? (
@@ -26,8 +27,8 @@ export function Wishlist() {
         <Empty>
           <p>log in to see and save your favourite books, zines and albums.</p>
           <div className="flex gap-2">
-            <Button render={<Link to="/login?next=/wishlist" />}>log in</Button>
-            <Button variant="outline" render={<Link to="/signup?next=/wishlist" />}>
+            <Button nativeButton={false} render={<Link to="/login?next=/wishlist" />}>log in</Button>
+            <Button variant="outline" nativeButton={false} render={<Link to="/signup?next=/wishlist" />}>
               sign up
             </Button>
           </div>
@@ -37,11 +38,13 @@ export function Wishlist() {
       ) : saved.length === 0 ? (
         <Empty>
           <p>nothing saved yet — tap the heart on any product to keep it here.</p>
-          <Button render={<Link to="/shop/new" />}>browse new arrivals</Button>
+          <Button nativeButton={false} render={<Link to="/shop/new" />}>browse new arrivals</Button>
         </Empty>
       ) : (
         <>
-          <p className="border-b border-black px-4 py-3 text-sm sm:px-8">{saved.length} saved</p>
+          <p className="px-4 py-12 text-center text-lg">
+            you’ve added {saved.length} {saved.length === 1 ? "item" : "items"} to your wishlist
+          </p>
           <ProductGrid products={saved} />
         </>
       )}
@@ -50,5 +53,5 @@ export function Wishlist() {
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col items-center gap-6 px-4 py-24 text-center text-lg">{children}</div>
+  return <div className="flex flex-col items-center gap-6 px-4 pt-12 pb-24 text-center text-lg">{children}</div>
 }

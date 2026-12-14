@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
+import { Footer } from "@/components/Footer"
 import { Header } from "@/components/Header"
 import { Toaster } from "@/components/ui/sonner"
 import { AuthProvider } from "@/lib/auth"
@@ -45,18 +46,24 @@ export default function App() {
           <WishlistProvider>
             <CartProvider>
               <ScrollToTop />
-              <Header />
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/shop/:category" element={<Shop />} />
-                <Route path="/topic/:topic" element={<Topic />} />
-                <Route path="/product/:slug" element={<Product />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<SignUp />} />
-                <Route path="/wishlist" element={<Wishlist />} />
-                <Route path="/account" element={<Account />} />
-                <Route path="*" element={<Home />} />
-              </Routes>
+              {/* footer sits at the bottom even when a page is short */}
+              <div className="flex min-h-dvh flex-col">
+                <Header />
+                <div className="flex-1">
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/shop/:category" element={<Shop />} />
+                    <Route path="/topic/:topic" element={<Topic />} />
+                    <Route path="/product/:slug" element={<Product />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<SignUp />} />
+                    <Route path="/wishlist" element={<Wishlist />} />
+                    <Route path="/account" element={<Account />} />
+                    <Route path="*" element={<Home />} />
+                  </Routes>
+                </div>
+                <Footer />
+              </div>
               <Toaster position="bottom-right" />
             </CartProvider>
           </WishlistProvider>

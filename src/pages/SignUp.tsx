@@ -43,7 +43,7 @@ export function SignUp() {
             activate your account, then log in.
           </p>
         </div>
-        <Button variant="outline" render={<Link to={`/login${params.size ? `?${params}` : ""}`} />}>
+        <Button variant="outline" nativeButton={false} render={<Link to={`/login${params.size ? `?${params}` : ""}`} />}>
           go to log in
         </Button>
       </AuthLayout>

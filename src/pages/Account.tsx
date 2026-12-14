@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { Field, FormError } from "@/components/AuthLayout"
+import { AccountTabs } from "@/components/AccountTabs"
 import { Notice } from "@/components/Notice"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -32,8 +33,9 @@ export function Account() {
   }
 
   return (
-    <main className="flex justify-center px-4 py-16 sm:py-24">
+    <main className="flex justify-center px-4 pt-16 pb-16 sm:pb-24">
       <div className="flex w-full max-w-[472px] flex-col gap-12">
+        <AccountTabs />
         <h1>
           <img
             src={accountSettingsType}

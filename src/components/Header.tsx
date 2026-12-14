@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom"
 import { SearchDropdown } from "@/components/SearchDropdown"
 import { useAuth } from "@/lib/auth"
 import { useCart } from "@/lib/cart"
-import { CATEGORIES } from "@/data/products"
+import { CATEGORIES, CATEGORY_LABELS } from "@/data/products"
 import { cn } from "@/lib/utils"
 import logo from "@/assets/logo.svg"
 
@@ -58,7 +58,7 @@ export function Header() {
       >
         {CATEGORIES.map((c) => (
           <NavLink key={c} to={`/shop/${c}`} className={linkClass}>
-            {c}
+            {CATEGORY_LABELS[c]}
           </NavLink>
         ))}
       </nav>
