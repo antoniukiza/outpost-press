@@ -63,13 +63,14 @@ function ProductView({ product }: { product: ProductType }) {
               </button>
             ))}
           </div>
-          <div className="flex flex-1 flex-col items-center gap-4 p-4 sm:p-10">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-4 p-4 sm:p-8">
+            {/* the photo takes all the room the column has; the gallery padding is margin enough, so no extra inset here */}
             <img
               src={product.images[index]}
               alt={`${name} — image ${index + 1} of ${total}`}
-              className={cn("aspect-square w-full max-w-[560px] object-contain", product.insetImage && "px-[15%] py-[8%]")}
+              className="aspect-square w-full object-contain lg:aspect-auto lg:min-h-0 lg:flex-1"
             />
-            <div className="flex w-full max-w-[560px] items-center justify-between">
+            <div className="flex w-full items-center justify-between">
               <span className="flex h-12 items-center border border-black px-4">
                 {index + 1} / {total}
               </span>
