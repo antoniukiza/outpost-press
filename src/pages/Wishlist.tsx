@@ -25,7 +25,7 @@ export function Wishlist() {
         <Notice>loading…</Notice>
       ) : !user ? (
         <Empty>
-          <p>log in to see and save your favourite books, zines and albums.</p>
+          <p>log in to see and save your favourite books, magazines, zines and albums.</p>
           <div className="flex gap-2">
             <Button nativeButton={false} render={<Link to="/login?next=/wishlist" />}>log in</Button>
             <Button variant="outline" nativeButton={false} render={<Link to="/signup?next=/wishlist" />}>

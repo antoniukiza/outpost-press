@@ -8,7 +8,7 @@ create table if not exists public.products (
   title        text not null,
   price        numeric(10,2) not null check (price >= 0),
   sale_price   numeric(10,2) check (sale_price >= 0),
-  category     text not null check (category in ('books', 'albums', 'zines', 'accessories')),
+  category     text not null check (category in ('books', 'albums', 'magazines', 'zines', 'accessories')),
   is_new       boolean not null default false,
   -- paths inside the "product-images" storage bucket
   images       text[] not null default '{}',
@@ -19,6 +19,12 @@ create table if not exists public.products (
   sort_order   int not null default 0,
   created_at   timestamptz not null default now()
 );
+
+-- "create table if not exists" leaves an existing table alone, so the category list is (re)set here.
+-- To add a category later: add it to this list and to CATEGORIES in src/data/products.ts.
+alter table public.products drop constraint if exists products_category_check;
+alter table public.products add constraint products_category_check
+  check (category in ('books', 'albums', 'magazines', 'zines', 'accessories'));
 
 alter table public.products enable row level security;
 

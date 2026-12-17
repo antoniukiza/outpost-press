@@ -14,7 +14,7 @@ npm run build
 | path | screen |
 | --- | --- |
 | `/` | sale banner + product grid (Figma `main page`) |
-| `/shop/:category` | new, books, albums, zines, accessories, sale |
+| `/shop/:category` | new, books, albums, magazines, zines, accessories, sale |
 | `/product/:slug` | product page: sticky gallery, scrolling info (Figma `product page`) |
 | `/login`, `/signup` | email + password (Figma `log in`, `sign up`) |
 | `/wishlist` | saved items (log in required) |
