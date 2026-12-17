@@ -11,7 +11,7 @@ import seeAllBooks from "@/assets/type/see-all-books.svg"
 import { useCart } from "@/lib/cart"
 import { cn } from "@/lib/utils"
 
-/** Figma "product page" (13:7): sticky gallery on the left, info scrolls on the right. */
+/** Figma "product page" (13:7): the page scrolls through the info on the right, the gallery on the left stays in view. */
 export function Product() {
   const { slug } = useParams()
   const { getProduct, loading, error } = useCatalog()
@@ -29,7 +29,7 @@ function ProductView({ product }: { product: ProductType }) {
   const [quantity, setQuantity] = useState(1)
   const name = `${product.publisher} ${product.title}`
   const total = product.images.length
-  const related = products.filter((p) => p.slug !== product.slug).slice(0, 3)
+  const related = products.filter((p) => p.slug !== product.slug).slice(0, 4)
 
   const go = (delta: number) => setIndex((i) => (i + delta + total) % total)
 
@@ -46,9 +46,11 @@ function ProductView({ product }: { product: ProductType }) {
         &ensp;/&ensp;{product.title}
       </nav>
 
-      <section className="grid border-b border-black lg:h-[746px] lg:grid-cols-[864fr_576fr]">
-        {/* gallery — sticks to the top edge while the info column scrolls */}
-        <div className="flex lg:h-full lg:overflow-hidden">
+      <section className="grid border-b border-black lg:grid-cols-[864fr_576fr]">
+        {/* gallery — the whole page scrolls and the gallery rides down with it (sticky), Figma "scroll na kp" (57:175).
+            Its height is the screen minus header + breadcrumb (155px), so the first view ends exactly at the
+            bottom of the screen and "you may also like" stays below it. */}
+        <div className="flex lg:sticky lg:top-0 lg:h-[calc(100dvh-155px)] lg:min-h-[480px] lg:self-start">
           <div className="hidden w-[120px] shrink-0 sm:block">
             {product.images.map((src, i) => (
               <button
@@ -87,7 +89,7 @@ function ProductView({ product }: { product: ProductType }) {
         </div>
 
         {/* info */}
-        <div className="flex flex-col gap-8 border-t border-black px-4 pb-12 pt-10 leading-[normal] sm:px-8 lg:overflow-y-auto lg:overscroll-contain lg:border-l lg:border-t-0">
+        <div className="flex flex-col gap-8 border-t border-black px-4 pb-12 pt-10 leading-[normal] sm:px-8 lg:border-l lg:border-t-0">
           <div className="flex flex-col gap-3">
             <p className="text-sm uppercase">
               {CATEGORY_LABELS[product.category]}
@@ -173,7 +175,8 @@ function ProductView({ product }: { product: ProductType }) {
       </section>
 
       <section aria-labelledby="related">
-        <div className="flex items-center justify-between border-b border-black px-4 py-6 sm:px-8">
+        {/* no bottom border: the cards below draw their own top line, two would look thicker */}
+        <div className="flex items-center justify-between px-4 py-6 sm:px-8">
           <h2 id="related" className="text-2xl">
             you may also like
           </h2>
@@ -182,13 +185,20 @@ function ProductView({ product }: { product: ProductType }) {
           </Link>
         </div>
         <div className="grid grid-cols-2 pr-px md:grid-cols-3 lg:grid-cols-5">
-          {related.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
+          {/* desktop: 4 products + "see all" in one row of 5. Smaller screens show 3, so the 2- and 3-column grids stay even */}
+          {related.map((p, i) =>
+            i < 3 ? (
+              <ProductCard key={p.slug} product={p} />
+            ) : (
+              <div key={p.slug} className="hidden lg:contents">
+                <ProductCard product={p} />
+              </div>
+            ),
+          )}
           <Link
             to="/shop/books"
             aria-label="see all books"
-            className="group -mb-px -mr-px flex min-h-[365px] flex-col justify-between gap-6 border border-black bg-black p-6 text-white lg:col-span-2"
+            className="group -mb-px -mr-px flex min-h-[365px] flex-col justify-between gap-6 border border-black bg-black p-6 text-white"
           >
             {/* Figma 13:131 — stretched "SEE ALL BOOKS" lettering */}
             <img src={seeAllBooks} alt="" width={134} height={248.654} className="h-[248.654px] w-[134px]" />
