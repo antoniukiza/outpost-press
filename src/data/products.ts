@@ -1,4 +1,4 @@
-export const CATEGORIES = ["new", "books", "albums", "zines", "accessories", "sale"] as const
+export const CATEGORIES = ["new", "books", "albums", "magazines", "zines", "accessories", "sale"] as const
 export type Category = (typeof CATEGORIES)[number]
 
 /** How a category is named in menus and headings (the url keeps the short name, e.g. /shop/accessories). */
@@ -6,6 +6,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   new: "new",
   books: "books",
   albums: "albums",
+  magazines: "magazines",
   zines: "zines",
   accessories: "other stuff",
   sale: "sale",
